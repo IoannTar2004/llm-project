@@ -30,7 +30,7 @@
     "source_recall": 1.0,
     "rejected_calls_rate": 0.034,
     "llm_calls_per_question": 3.917,
-    "tokens_per_question": 4802.75
+    "tokens_per_question": 4802.5
   },
   "rows": [
     {
@@ -955,7 +955,7 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 15,
-      "tokens": 10885
+      "tokens": 10882
     },
     {
       "id": "dev-14",
@@ -1214,7 +1214,7 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 15,
-      "tokens": 10701
+      "tokens": 10698
     },
     {
       "id": "dev-16",
