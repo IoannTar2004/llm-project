@@ -38,8 +38,8 @@ TOOL_SCHEMAS: list[dict] = [
         "function": {
             "name": "summarize_topic",
             "description": (
-                "Собирает сводку по теме из нескольких документов базы знаний. "
-                "Возвращает answer, sources и признак refused."
+                "Собирает сводку по теме из релевантных сообществ базы знаний. "
+                "Возвращает answer, проверяемые facts, sources и признак refused."
             ),
             "parameters": {
                 "type": "object",
@@ -161,6 +161,7 @@ def build_tools(kb: KnowledgeBase, llm: LLMClient, erp: ErpClient) -> dict[str, 
         search_result = search.global_search(question, kb, llm)
         return {
             "answer": search_result.text,
+            "facts": search_result.facts,
             "sources": search_result.sources,
             "refused": search_result.refused
         }
@@ -174,7 +175,7 @@ def build_tools(kb: KnowledgeBase, llm: LLMClient, erp: ErpClient) -> dict[str, 
         try:
             response = erp.get_stock(part_id, warehouse)
         except ErpNotFound as e:
-            return {"error": f"Деталь не найдена в ERP: {e}"}
+            return {"error": f"Деталь не найдена в ERP: {e}", "error_type": "not_found"}
         except ErpRejected as e:
             return {"error": f"ERP отклонил операцию: {e}"}
 
@@ -187,7 +188,7 @@ def build_tools(kb: KnowledgeBase, llm: LLMClient, erp: ErpClient) -> dict[str, 
         try:
             response = erp.get_price(part_id)
         except ErpNotFound as e:
-            return {"error": f"Деталь не найдена в ERP: {e}"}
+            return {"error": f"Деталь не найдена в ERP: {e}", "error_type": "not_found"}
         except ErpRejected as e:
             return {"error": f"ERP отклонил операцию: {e}"}
 
@@ -206,7 +207,7 @@ def build_tools(kb: KnowledgeBase, llm: LLMClient, erp: ErpClient) -> dict[str, 
         try:
             response = erp.create_order(part_id, warehouse, qty, model)
         except ErpNotFound as e:
-            return {"error": f"Деталь не найдена в ERP: {e}"}
+            return {"error": f"Деталь не найдена в ERP: {e}", "error_type": "not_found"}
         except ErpRejected as e:
             return {"error": f"ERP отклонил операцию: {e}"}
 
