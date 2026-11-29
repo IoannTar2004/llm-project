@@ -96,6 +96,7 @@ def evaluate(questions: list[dict], run: Callable[[dict], Outcome], known_codes:
     stats – счётчики LLMClient. По их приросту считается стоимость одного вопроса.
     """
     rows = []
+    # Добавил tqdm для отслеживания прогресса evaluation. На логику не влияет.
     for question in tqdm(questions):
         before = (stats.calls, stats.prompt_tokens + stats.completion_tokens) if stats else (0, 0)
         outcome = run(question)

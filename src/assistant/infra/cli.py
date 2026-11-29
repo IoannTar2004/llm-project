@@ -120,6 +120,7 @@ def cmd_eval_extraction(args, context: Context) -> None:
     settings = context.settings
     gold = json.loads((settings.data_dir / "gold_dev.json").read_text(encoding="utf-8"))
     chunks = [chunk for chunk in load_chunks(settings.data_dir / "corpus") if chunk.doc_id in gold]
+    # Добавил tqdm для отслеживания прогресса evaluation. На логику не влияет.
     report = evaluate_extraction(gold, [extraction.extract_chunk(chunk, context.llm) for chunk in tqdm(chunks)])
     _dump(settings.artifacts_dir / "eval_extraction.json", report)
     print(
